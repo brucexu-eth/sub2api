@@ -229,6 +229,10 @@ func (s *OpenAIGatewayService) sendCCUpstreamRequest(
 	if err := s.enforceOllamaCloudRequestPricingPreflight(ctx, c, account, body); err != nil {
 		return nil, err
 	}
+	body, err := normalizeCommandCodeChatReasoningEffort(targetURL, body)
+	if err != nil {
+		return nil, fmt.Errorf("normalize Command Code chat reasoning effort: %w", err)
+	}
 	upstreamCtx, releaseUpstreamCtx := detachUpstreamContext(ctx)
 	upstreamReq, err := http.NewRequestWithContext(upstreamCtx, http.MethodPost, targetURL, bytes.NewReader(body))
 	releaseUpstreamCtx()
