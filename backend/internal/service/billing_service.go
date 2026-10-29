@@ -1232,7 +1232,7 @@ func (s *BillingService) getFallbackPricing(model string) *ModelPricing {
 			ImageOutputPricePerToken: p.OutputCostPerImageToken,
 		}
 	}
-	if modelLower == "jev-latest" {
+	if modelLower == "jev-latest" || modelLower == "jev-1.14.0" {
 		return s.fallbackPrices["jev-latest"]
 	}
 
